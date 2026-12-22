@@ -92,6 +92,23 @@ public class BookController {
     }
 
 
+    @GetMapping("/author")
+    public ResponseEntity<Page<BookResponse>> getBookByAuthorContainingIgnoreCase(
+            @RequestParam String author,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction) {
+
+        Page<BookResponse> resp = bookService.getBookByAuthor(
+                author, page, size, sortBy, direction
+        );
+
+        return ResponseEntity.ok(resp);
+
+    }
+
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteBook(@PathVariable Long id){
         bookService.deleteBook(id);

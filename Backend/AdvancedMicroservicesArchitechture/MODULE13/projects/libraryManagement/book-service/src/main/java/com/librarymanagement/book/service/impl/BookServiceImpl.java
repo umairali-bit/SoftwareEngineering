@@ -157,6 +157,29 @@ public class BookServiceImpl implements BookService {
     }
 
     @Override
+    public Page<BookResponse> getBookByAuthor(String author, int page, int size, String sortBy, String direction) {
+
+        Sort sort = Sort.by(
+                Sort.Direction.fromString(direction), sortBy).and(Sort.by("id"));
+
+        Pageable pageable = PageRequest.of(page, size, sort);
+
+        Page<Book> books = bookRepository.findByAuthorContainingIgnoreCase(author, pageable);
+
+        return books.map(book -> new  BookResponse(
+                book.getId(),
+                book.getIsbn(),
+                book.getTitle(),
+                book.getAuthor(),
+                book.getGenre(),
+                book.getPublisher(),
+                book.getPublicationYear(),
+                book.getTotalCopies(),
+                book.getAvailableCopies()
+        ));
+    }
+
+    @Override
     @Transactional
     public BookResponse updateBook(Long id, UpdateBookRequest request) {
 

@@ -20,6 +20,7 @@ public interface BookService {
     Page<BookResponse> getAllBooks(int page, int size, String sortBy, String direction);
     BookResponse getBookByIsbn(String isbn);
     Page<BookResponse> getBookByTitle(String title, int page, int size, String sortBy, String direction);
+    Page<BookResponse>  getBookByAuthor(String author, int page, int size, String sortBy, String direction);
     BookResponse updateBook (Long id, UpdateBookRequest request);
     void deleteBook(Long id);
 
