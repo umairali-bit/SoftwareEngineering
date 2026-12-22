@@ -75,4 +75,44 @@ public class Questions {
         Accuracy can be misleading in imbalanced datasets because a model can achieve high accuracy by
         simply predicting the majority class.
      */
+
+
+    /*
+    SpringBoot
+    Consider the following banking service:
+
+    @Service
+        public class TransferService {
+
+            @Transactional
+            public void transfer(Long senderId,
+                                 Long receiverId,
+                                 double amount) {
+
+                debitAccount(senderId, amount);
+                creditAccount(receiverId, amount);
+    }
+
+    Assume both operations modify the same database.
+1. What is the purpose of @Transactional?
+2. If debitAccount() succeeds but creditAccount() throws a RuntimeException, what happens?
+3. What could happen without @Transactional if both operations commit independently?
+4. Does @Transactional roll back transactions for checked exceptions by default?
+
+
+LLM:
+
+The purpose of @Transactional is to manage multiple database operations as a single transaction and maintain data
+consistency.
+
+If the debit operation succeeds but the credit operation throws an unhandled RuntimeException, Spring rolls back the
+transaction, undoing the debit.
+
+Without a shared transaction, independently committed operations could leave the database in an inconsistent state.
+
+By default, Spring rolls back for unchecked exceptions and errors, but not checked exceptions. We can configure
+rollbackFor to include checked exceptions.
+}
+
+     */
 }
