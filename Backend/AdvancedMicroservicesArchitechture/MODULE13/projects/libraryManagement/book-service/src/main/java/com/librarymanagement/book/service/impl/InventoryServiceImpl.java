@@ -74,7 +74,7 @@ public class InventoryServiceImpl implements InventoryService {
         int quantity = request.quantity();
 
         if (quantity > book.getAvailableCopies()) {
-            throw new IllegalArgumentException("Cannot remove more copies than available")
+            throw new IllegalArgumentException("Cannot remove more copies than available");
         }
 
         book.setTotalCopies(book.getAvailableCopies() - quantity);
