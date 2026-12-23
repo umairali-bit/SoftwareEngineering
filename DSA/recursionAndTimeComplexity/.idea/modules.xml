@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/MatrixPathProblem/MatrixPathProblem.iml" filepath="$PROJECT_DIR$/MatrixPathProblem/MatrixPathProblem.iml" />
+      <module fileurl="file://$PROJECT_DIR$/PalindromeString/PalindromeString.iml" filepath="$PROJECT_DIR$/PalindromeString/PalindromeString.iml" />
+      <module fileurl="file://$PROJECT_DIR$/countOccurrences/countOccurrences.iml" filepath="$PROJECT_DIR$/countOccurrences/countOccurrences.iml" />
+      <module fileurl="file://$PROJECT_DIR$/fibonacciNumber/fibonacciNumber.iml" filepath="$PROJECT_DIR$/fibonacciNumber/fibonacciNumber.iml" />
+      <module fileurl="file://$PROJECT_DIR$/introductionToRecursion/introductionToRecursion.iml" filepath="$PROJECT_DIR$/introductionToRecursion/introductionToRecursion.iml" />
+      <module fileurl="file://$PROJECT_DIR$/josephusProblem/josephusProblem.iml" filepath="$PROJECT_DIR$/josephusProblem/josephusProblem.iml" />
+      <module fileurl="file://$PROJECT_DIR$/nCr/nCr.iml" filepath="$PROJECT_DIR$/nCr/nCr.iml" />
+      <module fileurl="file://$PROJECT_DIR$/powerWithModule/powerWithModule.iml" filepath="$PROJECT_DIR$/powerWithModule/powerWithModule.iml" />
+      <module fileurl="file://$PROJECT_DIR$/printSubsetOfAGivenString/printSubsetOfAGivenString.iml" filepath="$PROJECT_DIR$/printSubsetOfAGivenString/printSubsetOfAGivenString.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/recursionAndTimeComplexity.iml" filepath="$PROJECT_DIR$/.idea/recursionAndTimeComplexity.iml" />
+      <module fileurl="file://$PROJECT_DIR$/timeAndSpaceComplexity/timeAndSpaceComplexity.iml" filepath="$PROJECT_DIR$/timeAndSpaceComplexity/timeAndSpaceComplexity.iml" />
+    </modules>
+  </component>
+</project>
