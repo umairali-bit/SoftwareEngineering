@@ -13,7 +13,7 @@ public record UpdateBookRequest (
         @NotBlank
         String author,
 
-        @NotBlank
+        @NotNull
         Genre genre,
 
         String publisher,

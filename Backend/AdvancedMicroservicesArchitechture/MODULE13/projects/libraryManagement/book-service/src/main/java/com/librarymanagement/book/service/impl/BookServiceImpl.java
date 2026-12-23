@@ -4,6 +4,7 @@ import com.librarymanagement.book.dto.request.CreateBookRequest;
 import com.librarymanagement.book.dto.request.UpdateBookRequest;
 import com.librarymanagement.book.dto.response.BookResponse;
 import com.librarymanagement.book.entity.Book;
+import com.librarymanagement.book.mapper.BookMapper;
 import com.librarymanagement.book.repository.BookRepository;
 import com.librarymanagement.book.service.BookService;
 import lombok.RequiredArgsConstructor;
@@ -23,6 +24,7 @@ public class BookServiceImpl implements BookService {
 
 
     private final BookRepository bookRepository;
+    private final BookMapper bookMapper;
 
     @Override
     @Transactional
@@ -34,54 +36,31 @@ public class BookServiceImpl implements BookService {
             );
         }
 
-        Book book = new Book();
-        book.setIsbn(request.isbnNumber());
-        book.setTitle(request.title());
-        book.setAuthor(request.author());
-        book.setGenre(request.genre());
-        book.setPublisher(request.publisher());
-        book.setPublicationYear(request.publicationYear());
+        Book book = bookMapper.toEntity(request);
 
         book.setTotalCopies(request.totalCopies());
         book.setAvailableCopies(request.totalCopies());
 
         Book savedBook = bookRepository.save(book);
 
-        return new BookResponse(
 
-                savedBook.getId(),
-                savedBook.getIsbn(),
-                savedBook.getTitle(),
-                savedBook.getAuthor(),
-                savedBook.getGenre(),
-                savedBook.getPublisher(),
-                savedBook.getPublicationYear(),
-                savedBook.getTotalCopies(),
-                savedBook.getAvailableCopies()
-        );
+        return bookMapper.toResponse(savedBook);
+
 
     }
 
     @Override
+    @Transactional(readOnly = true)
     public BookResponse getBookById(Long id) {
 
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Book not found with id: " + id));
 
-        return new BookResponse(
-                book.getId(),
-                book.getIsbn(),
-                book.getTitle(),
-                book.getAuthor(),
-                book.getGenre(),
-                book.getPublisher(),
-                book.getPublicationYear(),
-                book.getTotalCopies(),
-                book.getAvailableCopies()
-        );
+        return bookMapper.toResponse(book);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<BookResponse> getAllBooks(
                                     int page,
                                     int size,
@@ -97,17 +76,8 @@ public class BookServiceImpl implements BookService {
 
         Page<Book> books = bookRepository.findAll(pageable);
 
-        return books.map(book -> new BookResponse(
-                        book.getId(),
-                        book.getIsbn(),
-                        book.getTitle(),
-                        book.getAuthor(),
-                        book.getGenre(),
-                        book.getPublisher(),
-                        book.getPublicationYear(),
-                        book.getTotalCopies(),
-                        book.getAvailableCopies()
-                ));
+        return books.map(book -> bookMapper.toResponse(book));
+
     }
 
     @Override
@@ -118,17 +88,7 @@ public class BookServiceImpl implements BookService {
                 .orElseThrow(() -> new RuntimeException("Book not found with ISBN: " + isbn));
 
 
-        return new BookResponse(
-                book.getId(),
-                book.getIsbn(),
-                book.getTitle(),
-                book.getAuthor(),
-                book.getGenre(),
-                book.getPublisher(),
-                book.getPublicationYear(),
-                book.getTotalCopies(),
-                book.getAvailableCopies()
-        );
+        return bookMapper.toResponse(book);
     }
 
     @Override
@@ -143,20 +103,11 @@ public class BookServiceImpl implements BookService {
 
 
 
-        return books.map(book -> new  BookResponse(
-                book.getId(),
-                book.getIsbn(),
-                book.getTitle(),
-                book.getAuthor(),
-                book.getGenre(),
-                book.getPublisher(),
-                book.getPublicationYear(),
-                book.getTotalCopies(),
-                book.getAvailableCopies()
-        ));
+        return books.map(book -> bookMapper.toResponse(book));
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<BookResponse> getBookByAuthor(String author, int page, int size, String sortBy, String direction) {
 
         Sort sort = Sort.by(
@@ -166,17 +117,8 @@ public class BookServiceImpl implements BookService {
 
         Page<Book> books = bookRepository.findByAuthorContainingIgnoreCase(author, pageable);
 
-        return books.map(book -> new  BookResponse(
-                book.getId(),
-                book.getIsbn(),
-                book.getTitle(),
-                book.getAuthor(),
-                book.getGenre(),
-                book.getPublisher(),
-                book.getPublicationYear(),
-                book.getTotalCopies(),
-                book.getAvailableCopies()
-        ));
+        return books.map(book -> bookMapper.toResponse(book));
+
     }
 
     @Override
@@ -186,27 +128,13 @@ public class BookServiceImpl implements BookService {
         Book book = bookRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Book not found with id: " + id)
                 );
+        bookMapper.updateEntity(book, request);
 
-        book.setTitle(request.title());
-        book.setAuthor(request.author());
-        book.setGenre(request.genre());
-        book.setPublisher(request.publisher());
-        book.setPublicationYear(request.publicationYear());
-        return new BookResponse(
-
-                book.getId(),
-                book.getIsbn(),
-                book.getTitle(),
-                book.getAuthor(),
-                book.getGenre(),
-                book.getPublisher(),
-                book.getPublicationYear(),
-                book.getTotalCopies(),
-                book.getAvailableCopies()
-        );
+        return bookMapper.toResponse(book);
     }
 
     @Override
+    @Transactional
     public void deleteBook(Long id) {
 
         Book book = bookRepository.findById(id)
