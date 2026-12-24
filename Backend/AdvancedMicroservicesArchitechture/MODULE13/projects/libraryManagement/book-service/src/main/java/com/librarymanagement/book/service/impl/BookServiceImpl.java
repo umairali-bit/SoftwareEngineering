@@ -125,7 +125,7 @@ public class BookServiceImpl implements BookService {
     @Transactional
     public BookResponse updateBook(Long id, UpdateBookRequest request) {
 
-        Book book = bookRepository.findById(id)
+        Book book = bookRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new RuntimeException("Book not found with id: " + id)
                 );
         bookMapper.updateEntity(book, request);
@@ -137,7 +137,7 @@ public class BookServiceImpl implements BookService {
     @Transactional
     public void deleteBook(Long id) {
 
-        Book book = bookRepository.findById(id)
+        Book book = bookRepository.findByIdForUpdate(id)
                 .orElseThrow(() -> new RuntimeException("Book not found with id: " + id)
                 );
 

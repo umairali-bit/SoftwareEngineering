@@ -22,7 +22,7 @@ public class InventoryServiceImpl implements InventoryService {
     @Transactional
     public InventoryResponse addCopies(Long id, InventoryRequest request) {
 
-        Book book = bookRepository.findById(id).orElseThrow(
+        Book book = bookRepository.findByIdForUpdate(id).orElseThrow(
                 () -> new RuntimeException("Book not found with id: " + id));
 
         int quantity = request.quantity();
@@ -38,7 +38,7 @@ public class InventoryServiceImpl implements InventoryService {
     @Transactional
     public InventoryResponse removeCopies(Long id, InventoryRequest request) {
 
-        Book book = bookRepository.findById(id).orElseThrow(
+        Book book = bookRepository.findByIdForUpdate(id).orElseThrow(
                 () -> new RuntimeException("Book not found with id: " + id));
 
         int quantity = request.quantity();
@@ -68,7 +68,7 @@ public class InventoryServiceImpl implements InventoryService {
     @Transactional
     public InventoryResponse borrowCopies(Long id, InventoryRequest request) {
 
-        Book book = bookRepository.findById(id).orElseThrow(
+        Book book = bookRepository.findByIdForUpdate(id).orElseThrow(
                 () -> new RuntimeException("Book not found with id: " + id));
 
         int quantity = request.quantity();
@@ -77,7 +77,7 @@ public class InventoryServiceImpl implements InventoryService {
             throw new IllegalArgumentException("Cannot remove more copies than available");
         }
 
-        book.setTotalCopies(book.getAvailableCopies() - quantity);
+        book.setAvailableCopies(book.getAvailableCopies() - quantity);
 
         return inventoryMapper.toResponse(book);
     }
@@ -86,7 +86,7 @@ public class InventoryServiceImpl implements InventoryService {
     @Transactional
     public InventoryResponse returnCopies(Long id, InventoryRequest request) {
 
-        Book book = bookRepository.findById(id).orElseThrow(
+        Book book = bookRepository.findByIdForUpdate(id).orElseThrow(
                 () -> new RuntimeException("Book not found with id: " + id));
 
         int quantity = request.quantity();
