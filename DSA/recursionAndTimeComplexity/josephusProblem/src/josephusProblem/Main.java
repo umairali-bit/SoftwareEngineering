@@ -4,7 +4,7 @@ public class Main {
 
     public static void main(String[] args) {
 
-        System.out.println(josephusProblem(5,3));
+        System.out.println(josephusProblem(5,2));
 
 
     }
