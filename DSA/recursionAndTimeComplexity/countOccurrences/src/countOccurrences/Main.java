@@ -7,30 +7,30 @@ public class Main {
         String s = "ababbabac";
         String t = "aba";
 
-        System.out.println(countOccurrences(t, s));
-
+        System.out.println(countOccurrences(s, t));
     }
 
-    static int countOccurrences(String t, String s) {
+    static int countOccurrences(String s, String t) {
 
-        return countOccurrencesHelper(t,s,0);
-
+        return countOccurrencesHelper(s, t, 0);
     }
 
-    static int countOccurrencesHelper(String t, String s, int i) {
-        if(i > s.length() - t.length()) {
+    static int countOccurrencesHelper(String s, String t, int i) {
 
+        // Base case
+        if (i > s.length() - t.length()) {
             return 0;
-
         }
 
-//        check if t matches s starting at index i
+        // Check for a match
         int match = s.startsWith(t, i) ? 1 : 0;
 
-//        add this match (1 or 0) to the count from the rest of the String
-        return match + countOccurrencesHelper(t, s.substring(i + t.length()), i + 1);
-
+        // Recursive call
+        return match + countOccurrencesHelper(s, t, i + 1);
     }
-
-
 }
+
+    // time and space complexity is O(n)
+
+
+
