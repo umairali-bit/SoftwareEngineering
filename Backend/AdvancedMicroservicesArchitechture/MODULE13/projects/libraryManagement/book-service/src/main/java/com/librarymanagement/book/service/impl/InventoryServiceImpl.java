@@ -68,14 +68,29 @@ public class InventoryServiceImpl implements InventoryService {
     @Transactional
     public InventoryResponse borrowCopies(Long id, InventoryRequest request) {
 
+//        System.out.println(Thread.currentThread().getName() + " - Attempting to acquire lock");
+
         Book book = bookRepository.findByIdForUpdate(id).orElseThrow(
                 () -> new RuntimeException("Book not found with id: " + id));
+
+//        System.out.println(Thread.currentThread().getName() + " - Lock acquired");
 
         int quantity = request.quantity();
 
         if (quantity > book.getAvailableCopies()) {
             throw new IllegalArgumentException("Cannot remove more copies than available");
         }
+
+        //temporary delay for concurrency testing
+        /*
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RuntimeException("Transaction interrupted" , e);
+        }
+
+         */
 
         book.setAvailableCopies(book.getAvailableCopies() - quantity);
 
