@@ -59,11 +59,10 @@ public class Questions {
         Explain why.
 
         A spring bean is simply an object that is instantiated, assembled and managed by spring IoC container.
-        The default bean scope
-        in Spring boot is singleton
+        The default bean scope in Spring boot is singleton
 
-        The controllers share the same instance specifically because of the singleton scope, not simply because the object is
-        a bean. Other bean scopes exist, such as prototype and request.
+        The controllers share the same instance specifically because of the singleton scope, not simply because the
+        object is a bean. Other bean scopes exist, such as prototype and request.
 
 
 

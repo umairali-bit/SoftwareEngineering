@@ -2,7 +2,7 @@ package day8;
 
 public class Questions {
 
-    //ALL of these questions were asked in Day 7 
+    //ALL of these questions were asked in Day 7
 
     /*
 
