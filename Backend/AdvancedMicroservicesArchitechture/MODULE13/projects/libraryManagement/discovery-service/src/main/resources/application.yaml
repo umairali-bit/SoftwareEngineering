@@ -10,6 +10,8 @@ eureka:
     register-with-eureka: false
     fetch-registry: false
 
+  enable-self-preservation: true
+
 management:
   endpoints:
     web:
